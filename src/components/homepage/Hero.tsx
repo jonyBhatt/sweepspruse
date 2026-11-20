@@ -34,7 +34,7 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="inline-block"
             >
-              Less mess.
+              Quality Cleaning.
             </motion.span>
             <br />
             <motion.span
@@ -54,7 +54,16 @@ export function Hero() {
               }}
               className="inline-block mt-1 md:mt-2 text-primary italic font-serif"
             >
-              More living.
+               Affordable Prices.
+            </motion.span>
+            <br />
+             <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="inline-block"
+            >
+              In Montreal.
             </motion.span>
           </h1>
         </div>

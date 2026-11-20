@@ -33,21 +33,21 @@ const apartmentPrices: PricingRow[] = [
 const preparationSteps: PrepStep[] = [
   {
     icon: Home,
-    title: 'Choose your apartment size',
+    title: 'Standard Cleaning',
     description:
-      'Let us know the number of bedrooms and which spaces you would like to discuss.',
+      'Routine upkeep for apartment surfaces, floors, kitchens and bathrooms.',
   },
   {
     icon: ListChecks,
-    title: 'Share your priorities',
+    title: 'Deep Cleaning',
     description:
-      'Point out the rooms, surfaces or areas you would like to focus on.',
+      'Detailed attention for built-up grime, baseboards and high-touch areas.',
   },
   {
     icon: KeyRound,
-    title: 'Plan the arrival',
+    title: 'Move-In/Move-Out Cleaning',
     description:
-      'Include building access, parking details and any instructions for getting inside.',
+      'A thorough clean for an apartment that is empty or changing tenants.',
   },
 ]
 
@@ -104,9 +104,11 @@ export default function HomeCleaningComponent() {
                 className="font-sans font-bold tracking-tight leading-[1.05] text-[#2F6B48]"
                 style={{ fontSize: 'clamp(2.75rem, 5vw, 4.5rem)' }}
               >
-                Apartment
+                Affordable Apartment
                 <br />
-                Cleaning
+                Cleaning Services
+                <br />
+                in Montreal
               </h1>
 
               {/* Serif Subtitle */}
@@ -119,9 +121,11 @@ export default function HomeCleaningComponent() {
 
               {/* Description */}
               <p className="text-sm sm:text-base text-[#5A655E] leading-relaxed max-w-lg">
-                A little less on your list. A little more space to unwind. Find
-                apartment cleaning pricing by the size of your home, then tell
-                us what you have in mind.
+                Looking for affordable apartment cleaning in Montreal? Compare
+                apartment cleaning prices by home size and request an
+                apartment cleaning service in Montreal tailored to your space.
+                Ask about eco-friendly apartment cleaning options when you get
+                in touch.
               </p>
 
               {/* Action Buttons */}
@@ -190,9 +194,9 @@ export default function HomeCleaningComponent() {
                 className="font-sans font-bold tracking-tight text-[#1A2E22] leading-[1.1]"
                 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)' }}
               >
-                Find your fit.
+                Our Apartment
                 <br />
-                Feel at home.
+                Cleaning Services
               </h2>
 
               <p className="text-sm sm:text-base text-[#5A655E] leading-relaxed max-w-md">
@@ -202,11 +206,12 @@ export default function HomeCleaningComponent() {
 
               <div className="pt-4 space-y-1.5 max-w-md">
                 <h3 className="font-sans font-semibold text-sm text-[#1A2E22]">
-                  A clean that starts with a conversation
+                  Flexible Apartment Cleaning Schedules
                 </h3>
                 <p className="text-xs sm:text-sm text-[#5A655E] leading-relaxed">
-                  Share your priorities for the kitchen, bathroom and living
-                  spaces so the scope can be discussed before your visit.
+                  Choose a one-time, weekly, bi-weekly or monthly visit. Tell
+                  us your preferred timing and cleaning priorities when you
+                  request a quote.
                 </p>
               </div>
             </div>
@@ -220,9 +225,9 @@ export default function HomeCleaningComponent() {
               className="lg:col-span-7 bg-[#FAF9F5] rounded-[var(--radius)] p-7 sm:p-9 border border-[#E6E4DA] shadow-xs"
             >
               <div className="flex items-center justify-between pb-5 border-b border-[#E6E4DA]">
-                <h3 className="font-sans font-semibold text-xl text-[#1A2E22]">
-                  Apartment size
-                </h3>
+                <h2 className="font-sans font-semibold text-xl text-[#1A2E22]">
+                  Apartment Cleaning Prices in Montreal
+                </h2>
                 <span className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#6B756F]">
                   PRICE
                 </span>
@@ -259,10 +264,10 @@ export default function HomeCleaningComponent() {
               className="font-sans font-semibold tracking-tight text-[#1A2E22]"
               style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)' }}
             >
-              A little preparation for a fresh start
+              What&apos;s Included in Apartment Cleaning?
             </h2>
             <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#5A655E]">
-              A LITTLE PLANNING GOES A LONG WAY
+              CLEANING OPTIONS FOR YOUR HOME
             </span>
           </div>
 
@@ -305,10 +310,11 @@ export default function HomeCleaningComponent() {
               className="font-serif text-[#1A2E22] tracking-tight"
               style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)' }}
             >
-              Make a little room for yourself.
+              Get Your Free Apartment Cleaning Quote
             </h2>
             <p className="text-xs sm:text-sm text-[#5A655E]">
-              Tell us about your apartment and the clean you have in mind.
+              Request a free quote for apartment cleaning in Montreal and
+              tell us what your home needs.
             </p>
           </div>
 

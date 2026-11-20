@@ -74,7 +74,9 @@ export default function SnowClearingPage() {
                 className="font-sans font-bold tracking-tight leading-[1.05] text-[#2F6B48]"
                 style={{ fontSize: 'clamp(2.75rem, 5vw, 4.5rem)' }}
               >
-                Snow Clearing
+                Reliable Residential
+                <br />
+                Snow Removal in Montreal
               </h1>
 
               {/* Serif Subtitle */}
@@ -87,8 +89,10 @@ export default function SnowClearingPage() {
 
               {/* Description */}
               <p className="text-sm sm:text-base text-[#5A655E] leading-relaxed max-w-lg">
-                Make room for everyday life, even when the snow settles in.
-                Explore clearing options for your driveway, walkways and stairs.
+                Rely on residential snow removal in Montreal to clear your
+                driveway, sidewalks, walkways and stairs. Choose driveway snow
+                removal in Montreal for a one-time visit or ask about seasonal
+                snow clearing.
               </p>
 
               {/* Action Buttons */}
@@ -155,13 +159,16 @@ export default function SnowClearingPage() {
                 className="font-sans font-bold tracking-tight text-[#1A2E22] leading-[1.1]"
                 style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)' }}
               >
-                Your property. Your options.
+                Snow Removal Options
+                <br />
+                for Montreal Properties
               </h2>
             </div>
             <div className="lg:col-span-5 lg:max-w-sm lg:ml-auto">
               <p className="text-sm text-[#5A655E] leading-relaxed">
-                Choose the areas you need cleared, or ask about a contract for
-                your property.
+                Compare driveway snow removal and sidewalk snow clearing
+                options, or ask about a seasonal plan for your residential
+                property.
               </p>
             </div>
           </div>
