@@ -15,6 +15,7 @@ import { Route as mainQuoteRouteImport } from './routes/(main)/quote'
 import { Route as AdmindashboardRouteRouteImport } from './routes/admin/(dashboard)/route'
 import { Route as AdminAuthRouteRouteImport } from './routes/admin/auth/route'
 import { Route as mainlandingIndexRouteImport } from './routes/(main)/(landing)/index'
+import { Route as AdmindashboardIndexRouteImport } from './routes/admin/(dashboard)/index'
 import { Route as AdminAuthLoginRouteImport } from './routes/admin/auth/login'
 import { Route as AdminAuthSignupRouteImport } from './routes/admin/auth/signup'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -51,6 +52,11 @@ const mainlandingIndexRoute = mainlandingIndexRouteImport.update({
   id: '/(landing)/',
   path: '/',
   getParentRoute: () => mainRouteRoute,
+} as any)
+const AdmindashboardIndexRoute = AdmindashboardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdmindashboardRouteRoute,
 } as any)
 const AdminAuthLoginRoute = AdminAuthLoginRouteImport.update({
   id: '/login',
@@ -93,7 +99,7 @@ const mainlandingServicesSnowCleaningRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/admin': typeof AdmindashboardRouteRoute
+  '/admin': typeof AdmindashboardRouteRouteWithChildren
   '/admin/auth': typeof AdminAuthRouteRouteWithChildren
   '/privacy-policy': typeof mainPrivacyPolicyRoute
   '/quote': typeof mainQuoteRoute
@@ -101,13 +107,13 @@ export interface FileRoutesByFullPath {
   '/admin/auth/signup': typeof AdminAuthSignupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/': typeof mainlandingIndexRoute
+  '/admin/': typeof AdmindashboardIndexRoute
   '/services/grass-cleaning': typeof mainlandingServicesGrassCleaningRoute
   '/services/home-cleaning': typeof mainlandingServicesHomeCleaningRoute
   '/services/junk-cleaning': typeof mainlandingServicesJunkCleaningRoute
   '/services/snow-cleaning': typeof mainlandingServicesSnowCleaningRoute
 }
 export interface FileRoutesByTo {
-  '/admin': typeof AdmindashboardRouteRoute
   '/admin/auth': typeof AdminAuthRouteRouteWithChildren
   '/privacy-policy': typeof mainPrivacyPolicyRoute
   '/quote': typeof mainQuoteRoute
@@ -115,6 +121,7 @@ export interface FileRoutesByTo {
   '/admin/auth/signup': typeof AdminAuthSignupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/': typeof mainlandingIndexRoute
+  '/admin': typeof AdmindashboardIndexRoute
   '/services/grass-cleaning': typeof mainlandingServicesGrassCleaningRoute
   '/services/home-cleaning': typeof mainlandingServicesHomeCleaningRoute
   '/services/junk-cleaning': typeof mainlandingServicesJunkCleaningRoute
@@ -123,7 +130,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/(main)': typeof mainRouteRouteWithChildren
-  '/admin/(dashboard)': typeof AdmindashboardRouteRoute
+  '/admin/(dashboard)': typeof AdmindashboardRouteRouteWithChildren
   '/admin/auth': typeof AdminAuthRouteRouteWithChildren
   '/(main)/privacy-policy': typeof mainPrivacyPolicyRoute
   '/(main)/quote': typeof mainQuoteRoute
@@ -131,6 +138,7 @@ export interface FileRoutesById {
   '/admin/auth/signup': typeof AdminAuthSignupRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/(main)/(landing)/': typeof mainlandingIndexRoute
+  '/admin/(dashboard)/': typeof AdmindashboardIndexRoute
   '/(main)/(landing)/services/grass-cleaning': typeof mainlandingServicesGrassCleaningRoute
   '/(main)/(landing)/services/home-cleaning': typeof mainlandingServicesHomeCleaningRoute
   '/(main)/(landing)/services/junk-cleaning': typeof mainlandingServicesJunkCleaningRoute
@@ -147,13 +155,13 @@ export interface FileRouteTypes {
     | '/admin/auth/signup'
     | '/api/auth/$'
     | '/'
+    | '/admin/'
     | '/services/grass-cleaning'
     | '/services/home-cleaning'
     | '/services/junk-cleaning'
     | '/services/snow-cleaning'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/admin'
     | '/admin/auth'
     | '/privacy-policy'
     | '/quote'
@@ -161,6 +169,7 @@ export interface FileRouteTypes {
     | '/admin/auth/signup'
     | '/api/auth/$'
     | '/'
+    | '/admin'
     | '/services/grass-cleaning'
     | '/services/home-cleaning'
     | '/services/junk-cleaning'
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/admin/auth/signup'
     | '/api/auth/$'
     | '/(main)/(landing)/'
+    | '/admin/(dashboard)/'
     | '/(main)/(landing)/services/grass-cleaning'
     | '/(main)/(landing)/services/home-cleaning'
     | '/(main)/(landing)/services/junk-cleaning'
@@ -184,7 +194,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   mainRouteRoute: typeof mainRouteRouteWithChildren
-  AdmindashboardRouteRoute: typeof AdmindashboardRouteRoute
+  AdmindashboardRouteRoute: typeof AdmindashboardRouteRouteWithChildren
   AdminAuthRouteRoute: typeof AdminAuthRouteRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -232,6 +242,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof mainlandingIndexRouteImport
       parentRoute: typeof mainRouteRoute
+    }
+    '/admin/(dashboard)/': {
+      id: '/admin/(dashboard)/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdmindashboardIndexRouteImport
+      parentRoute: typeof AdmindashboardRouteRoute
     }
     '/admin/auth/login': {
       id: '/admin/auth/login'
@@ -309,6 +326,17 @@ const mainRouteRouteWithChildren = mainRouteRoute._addFileChildren(
   mainRouteRouteChildren,
 )
 
+interface AdmindashboardRouteRouteChildren {
+  AdmindashboardIndexRoute: typeof AdmindashboardIndexRoute
+}
+
+const AdmindashboardRouteRouteChildren: AdmindashboardRouteRouteChildren = {
+  AdmindashboardIndexRoute: AdmindashboardIndexRoute,
+}
+
+const AdmindashboardRouteRouteWithChildren =
+  AdmindashboardRouteRoute._addFileChildren(AdmindashboardRouteRouteChildren)
+
 interface AdminAuthRouteRouteChildren {
   AdminAuthLoginRoute: typeof AdminAuthLoginRoute
   AdminAuthSignupRoute: typeof AdminAuthSignupRoute
@@ -325,7 +353,7 @@ const AdminAuthRouteRouteWithChildren = AdminAuthRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   mainRouteRoute: mainRouteRouteWithChildren,
-  AdmindashboardRouteRoute: AdmindashboardRouteRoute,
+  AdmindashboardRouteRoute: AdmindashboardRouteRouteWithChildren,
   AdminAuthRouteRoute: AdminAuthRouteRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }

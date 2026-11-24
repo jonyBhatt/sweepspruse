@@ -55,3 +55,27 @@ export const AdminHeader = ({ activeNav, searchQuery, setSearchQuery, handleSign
         </header>
   )
 }
+
+
+
+
+/**
+ * {/* Upward Pop-Up Modal Card (matches video's bottom-up origin & snappy ease) */
+          // <motion.div
+          //   initial={{ opacity: 0, y: 60, scale: 0.9 }}
+          //   animate={{ opacity: 1, y: 0, scale: 1 }}
+          //   exit={{ opacity: 0, y: 100, scale: 0.1 }}
+          //   transition={{
+          //     duration: 0.5,
+          //     ease: [0.16, 1, 0.5, 1],
+          //   }}
+
+
+          //  <motion.div
+          //   initial={{ opacity: 0 }}
+          //   animate={{ opacity: 1 }}
+          //   exit={{ opacity: 0 }}
+          //   transition={{ duration: .3, ease: "easeInOut" }}
+          //   onClick={onClose}
+          //   className="fixed inset-0 bg-[#F5F4ED]/65 backdrop-blur-[2px]"
+          // />
