@@ -27,7 +27,7 @@ export interface ApartmentCleaningDetails {
 
 export interface JunkRemovalDetails {
   category: "junk-cleaning";
-  photoDataUrl?: string;
+  photoUrl?: string;
   photoName?: string;
   description?: string;
   accessNotes?: string;

@@ -140,7 +140,18 @@ export function StepReview() {
               {details.photoName && (
                 <p>
                   <span className="text-[#5A655E]">Photo:</span>{' '}
-                  <span className="font-medium">{details.photoName}</span>
+                  {details.photoUrl ? (
+                    <a
+                      href={details.photoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#2F6B48] underline"
+                    >
+                      {details.photoName}
+                    </a>
+                  ) : (
+                    <span className="font-medium">{details.photoName}</span>
+                  )}
                 </p>
               )}
               {details.description && (

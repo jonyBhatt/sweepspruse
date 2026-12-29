@@ -1,6 +1,7 @@
-import * as React from 'react'
-import { Info, Upload, X } from 'lucide-react'
+import { Info, X } from 'lucide-react'
 import { useQuoteStore } from '../../store/useQuoteStore'
+import { CloudinaryUploadWidget } from '#/components/shared/CloudinaryUploadWidget'
+import type { CloudinaryUploadedImage } from '#/components/shared/CloudinaryUploadWidget'
 
 interface JunkRemovalDetailsProps {
   onChange: () => void
@@ -9,20 +10,19 @@ interface JunkRemovalDetailsProps {
 export function JunkRemovalDetails({ onChange }: JunkRemovalDetailsProps) {
   const { details, setDetails } = useQuoteStore()
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      setDetails({
-        category: 'junk-cleaning',
-        photoDataUrl: reader.result as string,
-        photoName: file.name,
-      })
-      onChange()
-    }
-    reader.readAsDataURL(file)
+  const handlePhotoUpload = (image: CloudinaryUploadedImage) => {
+    setDetails({
+      category: 'junk-cleaning',
+      photoUrl: image.secure_url,
+      photoName: image.original_filename,
+    })
+    onChange()
   }
+
+  const photoUrl =
+    details?.category === 'junk-cleaning' ? details.photoUrl : undefined
+  const photoName =
+    details?.category === 'junk-cleaning' ? details.photoName : undefined
 
   return (
     <div className="space-y-6">
@@ -49,21 +49,20 @@ export function JunkRemovalDetails({ onChange }: JunkRemovalDetailsProps) {
         <label className="block text-xs font-semibold uppercase tracking-wider text-[#5A655E]">
           Upload or Take a Photo (Optional)
         </label>
-        {details && 'photoDataUrl' in details && details.photoDataUrl ? (
+        {photoUrl ? (
           <div className="relative rounded-2xl overflow-hidden border border-[#E6E4DA] bg-white p-3 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <img
-                src={details.photoDataUrl}
+                src={photoUrl}
                 alt="Uploaded junk preview"
                 className="w-16 h-16 rounded-xl object-cover"
               />
               <div>
                 <p className="text-sm font-medium text-[#1A2E22]">
-                  {details.photoName || 'Photo uploaded'}
+                  {photoName || 'Photo uploaded'}
                 </p>
                 <p className="text-xs text-[#2F6B48]">
-                  Photo attached — you can proceed directly to Schedule &amp;
-                  Address.
+                  Photo uploaded and ready to include with your quote.
                 </p>
               </div>
             </div>
@@ -71,9 +70,10 @@ export function JunkRemovalDetails({ onChange }: JunkRemovalDetailsProps) {
               type="button"
               onClick={() => {
                 setDetails({
-                  photoDataUrl: undefined,
+                  photoUrl: undefined,
                   photoName: undefined,
                 })
+                onChange()
               }}
               className="p-2 rounded-lg hover:bg-[#F5F4ED] text-[#5A655E] cursor-pointer"
               aria-label="Remove photo"
@@ -81,24 +81,8 @@ export function JunkRemovalDetails({ onChange }: JunkRemovalDetailsProps) {
               <X className="w-4 h-4" />
             </button>
           </div>
-        ) : (
-          <label className="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-[#D6D4C8] bg-white hover:border-[#2F6B48] transition-colors cursor-pointer">
-            <Upload className="w-6 h-6 text-[#2F6B48]" />
-            <span className="text-sm font-medium text-[#1A2E22]">
-              Click to upload or take a photo
-            </span>
-            <span className="text-xs text-[#5A655E]">
-              If you upload a photo, no written description is required
-            </span>
-            <input
-              type="file"
-              accept="image/*"
-              capture="environment"
-              onChange={handlePhotoUpload}
-              className="hidden"
-            />
-          </label>
-        )}
+        ) : null}
+        <CloudinaryUploadWidget onUploadSuccess={handlePhotoUpload} />
       </div>
 
       <div className="space-y-1.5">
@@ -107,9 +91,7 @@ export function JunkRemovalDetails({ onChange }: JunkRemovalDetailsProps) {
           className="block text-xs font-medium text-[#1A2E22]"
         >
           Describe your items{' '}
-          {details && 'photoDataUrl' in details && details.photoDataUrl
-            ? '(Optional)'
-            : '(Required if no photo)'}
+          {photoUrl ? '(Optional)' : '(Required if no photo)'}
         </label>
         <textarea
           id="junk-desc"
