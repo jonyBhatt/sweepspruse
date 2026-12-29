@@ -112,7 +112,9 @@ export default function JunkRemovalComponent() {
                 className="font-sans font-bold tracking-tight leading-[1.05] text-[#2F6B48]"
                 style={{ fontSize: 'clamp(2.75rem, 5vw, 4.5rem)' }}
               >
-                Junk Removal
+                Affordable Junk Removal
+                <br />
+                Services in Montreal
               </h1>
 
               {/* Serif Subtitle */}
@@ -125,8 +127,10 @@ export default function JunkRemovalComponent() {
 
               {/* Description */}
               <p className="text-sm sm:text-base text-[#5A655E] leading-relaxed max-w-lg">
-                We are always available to handle your junk removal needs at a
-                very affordable cost.
+                Looking for affordable junk removal in Montreal? We provide
+                residential junk removal in Montreal for household items,
+                bagged waste and clutter, plus home decluttering service
+                inquiries. Share what you need removed to request a quote.
               </p>
 
               {/* Action Buttons */}
@@ -192,15 +196,16 @@ export default function JunkRemovalComponent() {
                 className="font-sans font-bold tracking-tight text-[#1A2E22] leading-[1.1]"
                 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)' }}
               >
-                Every clear-out
+                Household Junk
                 <br />
-                starts here.
+                Removal, Made Simple
               </h2>
 
               <p className="text-sm sm:text-base text-[#5A655E] leading-relaxed max-w-md">
-                Tell us what you would like removed and where it is. Request a
-                quote for your junk removal needs, rather than choosing a
-                fixed-price package.
+                Tell us what you would like removed and where it is. Our
+                household junk removal quotes are based on the items and
+                property access, so you can discuss your residential junk
+                removal needs before booking.
               </p>
 
               <div className="pt-4 space-y-3 max-w-md">
@@ -382,7 +387,7 @@ export default function JunkRemovalComponent() {
               className="font-sans font-semibold tracking-tight text-[#1A2E22]"
               style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)' }}
             >
-              From clutter to a clearer plan
+              Home Decluttering Service in Montreal
             </h2>
             <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#5A655E]">
               A LITTLE PLANNING GOES A LONG WAY

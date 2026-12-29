@@ -9,6 +9,13 @@ pnpm install
 pnpm dev
 ```
 
+## Cloudinary photo uploads
+
+Add `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and
+`CLOUDINARY_API_SECRET` from your Cloudinary account to `.env` and your
+production environment. Keep the API secret server-side; do not prefix it with
+`VITE_` or commit `.env`.
+
 # Building For Production
 
 To build this application for production:

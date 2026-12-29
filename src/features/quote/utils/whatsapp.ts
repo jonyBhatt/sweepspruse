@@ -38,10 +38,10 @@ export function buildWhatsAppQuoteUrl(
       lines.push(`• *Notes:* ${details.notes}`)
     }
   } else if (details?.category === 'junk-cleaning') {
-    if (details.photoName) {
-      lines.push(
-        `• *Photo:* Attached (${details.photoName} — will send in chat)`,
-      )
+    if (details.photoUrl) {
+      lines.push(`• *Photo:* ${details.photoUrl}`)
+    } else if (details.photoName) {
+      lines.push(`• *Photo:* ${details.photoName}`)
     }
     if (details.description) {
       lines.push(`• *Items:* ${details.description}`)

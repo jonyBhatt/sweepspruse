@@ -101,7 +101,9 @@ export default function GrassMowingComponent() {
                 className="font-sans font-bold tracking-tight leading-[1.05] text-[#2F6B48]"
                 style={{ fontSize: 'clamp(2.75rem, 5vw, 4.5rem)' }}
               >
-                Grass Mowing
+                Affordable Lawn Mowing
+                <br />
+                Services in Montreal
               </h1>
 
               {/* Serif Subtitle */}
@@ -114,9 +116,9 @@ export default function GrassMowingComponent() {
 
               {/* Description */}
               <p className="text-sm sm:text-base text-[#5A655E] leading-relaxed max-w-lg">
-                Give your outdoor space a fresh perspective. Explore grass
-                mowing options by lawn size and make a little more room for the
-                moments you love at home.
+                Book affordable lawn mowing in Montreal for a neat, well-kept
+                yard. Explore grass cutting in Montreal by lawn size and ask
+                about residential lawn care and lawn maintenance in Montreal.
               </p>
 
               {/* Action Buttons */}
@@ -185,23 +187,25 @@ export default function GrassMowingComponent() {
                 className="font-sans font-bold tracking-tight text-[#1A2E22] leading-[1.1]"
                 style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)' }}
               >
-                A fresh cut.
-                <br />A simple choice.
+                Lawn Mowing Prices
+                <br />
+                in Montreal
               </h2>
 
               <p className="text-sm sm:text-base text-[#5A655E] leading-relaxed max-w-md">
-                Find the option that suits your lawn, from a small patch of
-                green to an extra-large outdoor space.
+                Compare lawn mowing options for small, medium and large
+                properties. Find residential lawn care in Montreal that fits
+                your outdoor space.
               </p>
 
               <div className="pt-4 space-y-1.5 max-w-md">
                 <h3 className="font-sans font-semibold text-sm text-[#1A2E22]">
-                  Not sure which size to choose?
+                  Affordable lawn mowing for your property
                 </h3>
                 <p className="text-xs sm:text-sm text-[#5A655E] leading-relaxed">
                   Share a photo or approximate lawn dimensions when you get in
-                  touch, and discuss the right option for your property.[cite:
-                  12]
+                  touch to discuss the right grass cutting and lawn
+                  maintenance option for your property.
                 </p>
               </div>
             </div>

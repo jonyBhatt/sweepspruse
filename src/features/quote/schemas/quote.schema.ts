@@ -18,19 +18,19 @@ export const apartmentDetailsSchema = z.object({
 
 /**
  * Junk Removal Rule:
- * If photoDataUrl is provided, description is NOT required.
+ * If a photo URL is provided, description is NOT required.
  * If no photo is uploaded, description must be at least 5 characters.
  */
 export const junkDetailsSchema = z
   .object({
     category: z.literal("junk-cleaning"),
-    photoDataUrl: z.string().optional(),
+    photoUrl: z.string().url().optional(),
     photoName: z.string().optional(),
     description: z.string().optional(),
     accessNotes: z.string().optional(),
   })
   .superRefine((data, ctx) => {
-    const hasPhoto = Boolean(data.photoDataUrl && data.photoDataUrl.length > 0);
+    const hasPhoto = Boolean(data.photoUrl);
     const hasDescription = Boolean(
       data.description && data.description.trim().length >= 5
     );
