@@ -23,6 +23,7 @@ import { Route as mainlandingServicesGrassCleaningRouteImport } from './routes/(
 import { Route as mainlandingServicesHomeCleaningRouteImport } from './routes/(main)/(landing)/services/home-cleaning'
 import { Route as mainlandingServicesJunkCleaningRouteImport } from './routes/(main)/(landing)/services/junk-cleaning'
 import { Route as mainlandingServicesSnowCleaningRouteImport } from './routes/(main)/(landing)/services/snow-cleaning'
+import { Route as mainlandingServicesSnowClearingRouteImport } from './routes/(main)/(landing)/services/snow-clearing'
 
 const mainRouteRoute = mainRouteRouteImport.update({
   id: '/(main)',
@@ -97,6 +98,12 @@ const mainlandingServicesSnowCleaningRoute =
     path: '/services/snow-cleaning',
     getParentRoute: () => mainRouteRoute,
   } as any)
+const mainlandingServicesSnowClearingRoute =
+  mainlandingServicesSnowClearingRouteImport.update({
+    id: '/(landing)/services/snow-clearing',
+    path: '/services/snow-clearing',
+    getParentRoute: () => mainRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/admin': typeof AdmindashboardRouteRouteWithChildren
@@ -112,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/services/home-cleaning': typeof mainlandingServicesHomeCleaningRoute
   '/services/junk-cleaning': typeof mainlandingServicesJunkCleaningRoute
   '/services/snow-cleaning': typeof mainlandingServicesSnowCleaningRoute
+  '/services/snow-clearing': typeof mainlandingServicesSnowClearingRoute
 }
 export interface FileRoutesByTo {
   '/admin/auth': typeof AdminAuthRouteRouteWithChildren
@@ -126,6 +134,7 @@ export interface FileRoutesByTo {
   '/services/home-cleaning': typeof mainlandingServicesHomeCleaningRoute
   '/services/junk-cleaning': typeof mainlandingServicesJunkCleaningRoute
   '/services/snow-cleaning': typeof mainlandingServicesSnowCleaningRoute
+  '/services/snow-clearing': typeof mainlandingServicesSnowClearingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +152,7 @@ export interface FileRoutesById {
   '/(main)/(landing)/services/home-cleaning': typeof mainlandingServicesHomeCleaningRoute
   '/(main)/(landing)/services/junk-cleaning': typeof mainlandingServicesJunkCleaningRoute
   '/(main)/(landing)/services/snow-cleaning': typeof mainlandingServicesSnowCleaningRoute
+  '/(main)/(landing)/services/snow-clearing': typeof mainlandingServicesSnowClearingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
     | '/services/home-cleaning'
     | '/services/junk-cleaning'
     | '/services/snow-cleaning'
+    | '/services/snow-clearing'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/admin/auth'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/services/home-cleaning'
     | '/services/junk-cleaning'
     | '/services/snow-cleaning'
+    | '/services/snow-clearing'
   id:
     | '__root__'
     | '/(main)'
@@ -190,6 +202,7 @@ export interface FileRouteTypes {
     | '/(main)/(landing)/services/home-cleaning'
     | '/(main)/(landing)/services/junk-cleaning'
     | '/(main)/(landing)/services/snow-cleaning'
+    | '/(main)/(landing)/services/snow-clearing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -299,6 +312,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof mainlandingServicesSnowCleaningRouteImport
       parentRoute: typeof mainRouteRoute
     }
+    '/(main)/(landing)/services/snow-clearing': {
+      id: '/(main)/(landing)/services/snow-clearing'
+      path: '/services/snow-clearing'
+      fullPath: '/services/snow-clearing'
+      preLoaderRoute: typeof mainlandingServicesSnowClearingRouteImport
+      parentRoute: typeof mainRouteRoute
+    }
   }
 }
 
@@ -310,6 +330,7 @@ interface mainRouteRouteChildren {
   mainlandingServicesHomeCleaningRoute: typeof mainlandingServicesHomeCleaningRoute
   mainlandingServicesJunkCleaningRoute: typeof mainlandingServicesJunkCleaningRoute
   mainlandingServicesSnowCleaningRoute: typeof mainlandingServicesSnowCleaningRoute
+  mainlandingServicesSnowClearingRoute: typeof mainlandingServicesSnowClearingRoute
 }
 
 const mainRouteRouteChildren: mainRouteRouteChildren = {
@@ -320,6 +341,7 @@ const mainRouteRouteChildren: mainRouteRouteChildren = {
   mainlandingServicesHomeCleaningRoute: mainlandingServicesHomeCleaningRoute,
   mainlandingServicesJunkCleaningRoute: mainlandingServicesJunkCleaningRoute,
   mainlandingServicesSnowCleaningRoute: mainlandingServicesSnowCleaningRoute,
+  mainlandingServicesSnowClearingRoute: mainlandingServicesSnowClearingRoute,
 }
 
 const mainRouteRouteWithChildren = mainRouteRoute._addFileChildren(
